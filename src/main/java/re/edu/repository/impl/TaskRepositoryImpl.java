@@ -108,7 +108,7 @@ public class TaskRepositoryImpl implements TaskRepository {
                     case "description" -> old.setDescription((String) v);
                     case "priority" -> old.setPriority(Priority.valueOf(v.toString().toUpperCase()));
                     case "assignedTo" -> old.setAssignedTo((Long) v);
-                    default -> throw new IllegalArgumentException("Invalid field: " + k);
+                    default -> throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid field: " + k);
                 }
             });
 

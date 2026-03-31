@@ -130,13 +130,6 @@ public class TaskServiceImpl implements TaskService {
 
         @Override
         public Task update(long id, Task task) {
-
-            taskRepo.findById(id)
-                    .orElseThrow(() -> new ResponseStatusException(
-                            HttpStatus.NOT_FOUND,
-                            "Task not found"
-                    ));
-
             validateTask(task, id);
 
             return taskRepo.update(id, task);
@@ -217,7 +210,7 @@ public class TaskServiceImpl implements TaskService {
             }
 
             if (fields.containsKey("assignedTo")) {
-                long assignedTo = Long.parseLong(fields.get("assignedTo").toString());
+                long assignedTo = Long.valueOf(fields.get("assignedTo").toString());
 
                 userRepo.findById(assignedTo)
                         .orElseThrow(() -> new ResponseStatusException(
@@ -229,7 +222,6 @@ public class TaskServiceImpl implements TaskService {
             return taskRepo.patch(id, fields);
         }
 
-        // ========================= QUERY BASIC =========================
 
         @Override
         public PageResponse<Task> queryBasic(TaskQueryBasicRequest req) {
